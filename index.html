@@ -1,0 +1,818 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Moonwolf Soccer — Run For The Win</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;900&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --blue-primary: #8CC8FF;
+      --blue-secondary: #5AAEF5;
+      --navy: #0B1F3A;
+      --navy-mid: #112849;
+      --white: #FFFFFF;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Barlow', sans-serif;
+      background: var(--navy);
+      color: var(--white);
+      overflow-x: hidden;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 2rem;
+      height: 64px;
+      background: rgba(11, 31, 58, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(140, 200, 255, 0.15);
+    }
+
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      text-decoration: none;
+    }
+
+    .nav-logo img {
+      height: 40px;
+      width: 40px;
+      object-fit: contain;
+    }
+
+    .nav-logo span {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 1.4rem;
+      font-weight: 900;
+      letter-spacing: 0.08em;
+      color: var(--white);
+      text-transform: uppercase;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 2rem;
+    }
+
+    nav ul a {
+      text-decoration: none;
+      color: rgba(255,255,255,0.75);
+      font-size: 0.85rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      transition: color 0.2s;
+    }
+
+    nav ul a:hover { color: var(--blue-primary); }
+
+    .nav-cta {
+      background: var(--blue-secondary);
+      color: var(--navy) !important;
+      padding: 0.5rem 1.25rem;
+      border-radius: 4px;
+      font-weight: 700 !important;
+      transition: background 0.2s !important;
+    }
+
+    .nav-cta:hover { background: var(--blue-primary) !important; color: var(--navy) !important; }
+
+    /* ── HERO ── */
+    #hero {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      gap: 2rem;
+      padding: 80px 5vw 4rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    #hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 70% 60% at 80% 50%, rgba(90, 174, 245, 0.12) 0%, transparent 70%),
+        radial-gradient(ellipse 50% 80% at 10% 80%, rgba(140, 200, 255, 0.07) 0%, transparent 60%);
+      pointer-events: none;
+    }
+
+    .hero-text { position: relative; z-index: 1; }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: rgba(140, 200, 255, 0.12);
+      border: 1px solid rgba(140, 200, 255, 0.3);
+      border-radius: 999px;
+      padding: 0.35rem 1rem;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--blue-primary);
+      margin-bottom: 1.5rem;
+    }
+
+    .hero-badge::before {
+      content: '';
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      background: var(--blue-primary);
+    }
+
+    h1 {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: clamp(3.5rem, 8vw, 7rem);
+      font-weight: 900;
+      line-height: 0.9;
+      text-transform: uppercase;
+      letter-spacing: 0.02em;
+      margin-bottom: 1rem;
+    }
+
+    h1 .highlight {
+      color: var(--blue-primary);
+      display: block;
+    }
+
+    .hero-motto {
+      font-size: 1rem;
+      font-weight: 600;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.5);
+      margin-bottom: 1.5rem;
+    }
+
+    .hero-desc {
+      font-size: 1.05rem;
+      line-height: 1.7;
+      color: rgba(255,255,255,0.7);
+      max-width: 460px;
+      margin-bottom: 2.5rem;
+    }
+
+    .hero-buttons {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: var(--blue-secondary);
+      color: var(--navy);
+      font-weight: 700;
+      font-size: 0.9rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 0.9rem 2rem;
+      border-radius: 6px;
+      text-decoration: none;
+      transition: background 0.2s, transform 0.15s;
+    }
+
+    .btn-primary:hover { background: var(--blue-primary); transform: translateY(-2px); }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: transparent;
+      color: var(--white);
+      font-weight: 600;
+      font-size: 0.9rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 0.9rem 2rem;
+      border-radius: 6px;
+      text-decoration: none;
+      border: 1px solid rgba(255,255,255,0.25);
+      transition: border-color 0.2s, background 0.2s;
+    }
+
+    .btn-secondary:hover { border-color: var(--blue-primary); background: rgba(140,200,255,0.08); }
+
+    .hero-visual {
+      position: relative;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .jersey-glow {
+      position: absolute;
+      width: 420px; height: 420px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(90, 174, 245, 0.2) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .hero-jersey {
+      position: relative;
+      z-index: 1;
+      max-height: 520px;
+      max-width: 100%;
+      object-fit: contain;
+      filter: drop-shadow(0 20px 60px rgba(90, 174, 245, 0.35));
+    }
+
+    /* ── STATS BAR ── */
+    .stats-bar {
+      background: var(--navy-mid);
+      border-top: 1px solid rgba(140,200,255,0.1);
+      border-bottom: 1px solid rgba(140,200,255,0.1);
+      padding: 2rem 5vw;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1rem;
+      text-align: center;
+    }
+
+    .stat-item {}
+
+    .stat-num {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 2.5rem;
+      font-weight: 900;
+      color: var(--blue-primary);
+      line-height: 1;
+    }
+
+    .stat-label {
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.45);
+      margin-top: 0.25rem;
+    }
+
+    /* ── SECTION ── */
+    section { padding: 6rem 5vw; }
+
+    .section-tag {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--blue-secondary);
+      margin-bottom: 0.75rem;
+    }
+
+    h2 {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      line-height: 1;
+      margin-bottom: 1rem;
+    }
+
+    .section-sub {
+      font-size: 1rem;
+      color: rgba(255,255,255,0.55);
+      max-width: 540px;
+      line-height: 1.7;
+    }
+
+    /* ── ABOUT ── */
+    #about {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem;
+      align-items: center;
+    }
+
+    .about-logo {
+      display: flex;
+      justify-content: center;
+      position: relative;
+    }
+
+    .about-logo::before {
+      content: '';
+      position: absolute;
+      width: 380px; height: 380px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(140,200,255,0.12) 0%, transparent 70%);
+    }
+
+    .about-logo img {
+      position: relative;
+      z-index: 1;
+      max-width: 360px;
+      width: 100%;
+      filter: drop-shadow(0 10px 40px rgba(90,174,245,0.4));
+    }
+
+    .about-details { margin-top: 2rem; }
+
+    .detail-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 1rem;
+      padding: 0.85rem 0;
+      border-bottom: 1px solid rgba(255,255,255,0.07);
+    }
+
+    .detail-row:last-child { border-bottom: none; }
+
+    .detail-icon {
+      width: 36px; height: 36px;
+      border-radius: 8px;
+      background: rgba(140,200,255,0.1);
+      border: 1px solid rgba(140,200,255,0.2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+      flex-shrink: 0;
+    }
+
+    .detail-label {
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--blue-secondary);
+      margin-bottom: 0.2rem;
+    }
+
+    .detail-value {
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--white);
+    }
+
+    /* ── FORMATION ── */
+    #formation {
+      background: var(--navy-mid);
+      border-radius: 16px;
+      margin: 0 5vw;
+      padding: 4rem;
+    }
+
+    .formation-inner {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: center;
+    }
+
+    .field {
+      background: linear-gradient(180deg, #1a3d1f 0%, #1e4a22 50%, #1a3d1f 100%);
+      border-radius: 12px;
+      aspect-ratio: 3/4;
+      position: relative;
+      border: 2px solid rgba(255,255,255,0.12);
+      overflow: hidden;
+    }
+
+    .field::before {
+      content: '';
+      position: absolute;
+      inset: 10%;
+      border: 1px solid rgba(255,255,255,0.2);
+      border-radius: 4px;
+    }
+
+    .field::after {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 10%;
+      right: 10%;
+      height: 1px;
+      background: rgba(255,255,255,0.2);
+      transform: translateY(-50%);
+    }
+
+    .field-center {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 18%;
+      aspect-ratio: 1;
+      border-radius: 50%;
+      border: 1px solid rgba(255,255,255,0.2);
+      transform: translate(-50%, -50%);
+    }
+
+    .player-dot {
+      position: absolute;
+      width: 32px; height: 32px;
+      border-radius: 50%;
+      background: var(--blue-secondary);
+      border: 2px solid var(--blue-primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 900;
+      font-size: 0.8rem;
+      color: var(--navy);
+      transform: translate(-50%, -50%);
+      box-shadow: 0 0 12px rgba(90,174,245,0.5);
+    }
+
+    .roster-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    .roster-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.6rem 1rem;
+      border-radius: 8px;
+      background: rgba(140,200,255,0.05);
+      border: 1px solid rgba(140,200,255,0.08);
+      transition: background 0.2s;
+    }
+
+    .roster-row:hover { background: rgba(140,200,255,0.1); }
+
+    .roster-row.captain { border-color: rgba(140,200,255,0.3); background: rgba(140,200,255,0.1); }
+
+    .roster-pos {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.45);
+      min-width: 80px;
+    }
+
+    .roster-num {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 1.3rem;
+      font-weight: 900;
+      color: var(--blue-primary);
+    }
+
+    .captain-badge {
+      font-size: 0.65rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      background: var(--blue-secondary);
+      color: var(--navy);
+      padding: 0.15rem 0.5rem;
+      border-radius: 999px;
+    }
+
+    /* ── SIGNUP ── */
+    #signup {
+      background: linear-gradient(135deg, var(--navy-mid) 0%, #0d2544 100%);
+      margin: 0 5vw;
+      border-radius: 16px;
+      border: 1px solid rgba(140,200,255,0.15);
+      padding: 5rem;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    #signup::before {
+      content: '';
+      position: absolute;
+      top: -100px; left: 50%;
+      transform: translateX(-50%);
+      width: 600px; height: 300px;
+      background: radial-gradient(ellipse, rgba(90,174,245,0.15) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .signup-inner { position: relative; z-index: 1; max-width: 580px; margin: 0 auto; }
+
+
+    .gform-wrapper {
+      margin-top: 2.5rem;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid rgba(140,200,255,0.15);
+    }
+
+    .gform-wrapper iframe {
+      display: block;
+      background: transparent;
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      padding: 3rem 5vw;
+      border-top: 1px solid rgba(140,200,255,0.1);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .footer-logo {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .footer-logo img { height: 36px; object-fit: contain; }
+
+    .footer-logo span {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 900;
+      font-size: 1.1rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.6);
+    }
+
+    .footer-tagline {
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.25);
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 900px) {
+      #hero { grid-template-columns: 1fr; text-align: center; }
+      .hero-desc { margin: 0 auto 2.5rem; }
+      .hero-buttons { justify-content: center; }
+      .hero-visual { display: none; }
+      #about { grid-template-columns: 1fr; }
+      .about-logo { order: -1; }
+      .about-logo img { max-width: 260px; }
+      .stats-bar { grid-template-columns: 1fr 1fr; }
+      .formation-inner { grid-template-columns: 1fr; }
+      #signup { margin: 0; border-radius: 0; padding: 3rem 1.5rem; }
+      #formation { margin: 0; border-radius: 0; padding: 3rem 1.5rem; }
+      .form-row { grid-template-columns: 1fr; }
+      nav ul { display: none; }
+    }
+
+    @media (max-width: 480px) {
+      #hero { padding: 80px 1.5rem 3rem; }
+      .stats-bar { grid-template-columns: 1fr 1fr; padding: 1.5rem; }
+      section { padding: 4rem 1.5rem; }
+      #about { padding: 4rem 1.5rem; gap: 2rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <a href="#" class="nav-logo">
+      <img src="logo.png" alt="Moonwolf" />
+      <span>Moonwolf</span>
+    </a>
+    <ul>
+      <li><a href="#about">About</a></li>
+      <li><a href="#formation">Squad</a></li>
+      <li><a href="#signup" class="nav-cta">Join the Pack</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <section id="hero">
+    <div class="hero-text">
+      <div class="hero-badge">Youth Soccer · Ages 7–12</div>
+      <h1>
+        Moon<span class="highlight">wolf</span>
+      </h1>
+      <p class="hero-motto">Run For The Win</p>
+      <p class="hero-desc">
+        A competitive youth soccer team built on teamwork, hustle, and heart.
+        Join the pack and be part of something great — on and off the field.
+      </p>
+      <div class="hero-buttons">
+        <a href="#signup" class="btn-primary">
+          <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/></svg>
+          Sign Up Now
+        </a>
+        <a href="#about" class="btn-secondary">Learn More</a>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="jersey-glow"></div>
+      <img class="hero-jersey" src="player.png" alt="Moonwolf Jersey" />
+    </div>
+  </section>
+
+  <!-- STATS BAR -->
+  <div class="stats-bar">
+    <div class="stat-item">
+      <div class="stat-num">11</div>
+      <div class="stat-label">Players</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">7–12</div>
+      <div class="stat-label">Age Requirement</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">1–3–3–3</div>
+      <div class="stat-label">Formation</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">#10</div>
+      <div class="stat-label">Captain</div>
+    </div>
+  </div>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="about-logo">
+      <img src="logo.png" alt="Moonwolf Crest" />
+    </div>
+    <div>
+      <p class="section-tag">About the Team</p>
+      <h2>One Team.<br/>One Pack.</h2>
+      <p class="section-sub">
+        Moonwolf is a youth soccer club focused on developing the next generation of athletes.
+        We play hard, grow together, and always run for the win.
+      </p>
+      <div class="about-details">
+        <div class="detail-row">
+          <div class="detail-icon">🐺</div>
+          <div>
+            <div class="detail-label">Team Name</div>
+            <div class="detail-value">Moonwolf</div>
+          </div>
+        </div>
+        <div class="detail-row">
+          <div class="detail-icon">⚡</div>
+          <div>
+            <div class="detail-label">Motto</div>
+            <div class="detail-value">Run For The Win</div>
+          </div>
+        </div>
+        <div class="detail-row">
+          <div class="detail-icon">🏆</div>
+          <div>
+            <div class="detail-label">Captain</div>
+            <div class="detail-value">Mesa Rich — #10</div>
+          </div>
+        </div>
+        <div class="detail-row">
+          <div class="detail-icon">👕</div>
+          <div>
+            <div class="detail-label">Jersey Colors</div>
+            <div class="detail-value">White &amp; Light Blue</div>
+          </div>
+        </div>
+        <div class="detail-row">
+          <div class="detail-icon">🗓️</div>
+          <div>
+            <div class="detail-label">Age Requirement</div>
+            <div class="detail-value">Ages 7–12</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FORMATION -->
+  <div id="formation">
+    <div class="formation-inner">
+      <div>
+        <p class="section-tag">Team Formation</p>
+        <h2>Squad<br/>Lineup</h2>
+        <p class="section-sub" style="margin-bottom:2rem;">
+          Our 1–3–3–3 formation balances attacking width with midfield control —
+          every player has a clear role in the pack.
+        </p>
+        <div class="roster-grid">
+          <div class="roster-row">
+            <span class="roster-pos">Goalkeeper</span>
+            <span class="roster-num">#1</span>
+          </div>
+          <div class="roster-row">
+            <span class="roster-pos">Forward #1</span>
+            <span class="roster-num">#2</span>
+          </div>
+          <div class="roster-row">
+            <span class="roster-pos">Forward #2</span>
+            <span class="roster-num">#3</span>
+          </div>
+          <div class="roster-row">
+            <span class="roster-pos">Forward #3</span>
+            <span class="roster-num">#4</span>
+          </div>
+          <div class="roster-row">
+            <span class="roster-pos">Defender #1</span>
+            <span class="roster-num">#5</span>
+          </div>
+          <div class="roster-row">
+            <span class="roster-pos">Defender #2</span>
+            <span class="roster-num">#6</span>
+          </div>
+          <div class="roster-row">
+            <span class="roster-pos">Defender #3</span>
+            <span class="roster-num">#7</span>
+          </div>
+          <div class="roster-row">
+            <span class="roster-pos">Midfielder #1</span>
+            <span class="roster-num">#8</span>
+          </div>
+          <div class="roster-row">
+            <span class="roster-pos">Midfielder #2</span>
+            <span class="roster-num">#9</span>
+          </div>
+          <div class="roster-row captain">
+            <span class="roster-pos">Midfielder #3</span>
+            <span class="roster-num">#10</span>
+            <span class="captain-badge">Captain</span>
+          </div>
+          <div class="roster-row">
+            <span class="roster-pos">Midfielder #4</span>
+            <span class="roster-num">#11</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Field Diagram -->
+      <div class="field">
+        <div class="field-center"></div>
+        <!-- Goalkeeper -->
+        <div class="player-dot" style="left:50%;top:10%;">1</div>
+        <!-- Defenders -->
+        <div class="player-dot" style="left:20%;top:28%;">2</div>
+        <div class="player-dot" style="left:50%;top:28%;">3</div>
+        <div class="player-dot" style="left:80%;top:28%;">4</div>
+        <!-- Midfielders -->
+        <div class="player-dot" style="left:20%;top:52%;">8</div>
+        <div class="player-dot" style="left:50%;top:52%;">9</div>
+        <div class="player-dot" style="left:80%;top:52%;">11</div>
+        <!-- Forwards -->
+        <div class="player-dot" style="left:20%;top:76%;">5</div>
+        <div class="player-dot" style="left:50%;top:76%;">6</div>
+        <div class="player-dot" style="left:80%;top:76%;">7</div>
+        <!-- Captain center fwd -->
+        <div class="player-dot" style="left:50%;top:64%;background:#8CC8FF;border-color:#fff;">10</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SIGNUP -->
+  <section style="padding:6rem 5vw;">
+    <div id="signup">
+      <div class="signup-inner">
+        <p class="section-tag">Join the Team</p>
+        <h2>Ready to Run<br/>With the Pack?</h2>
+        <p class="section-sub" style="margin:1rem auto 0;text-align:center;">
+          Fill out the form below and we'll reach out with everything you need to get started.
+        </p>
+
+        <div class="gform-wrapper">
+          <iframe
+            src="https://docs.google.com/forms/d/e/1FAIpQLSfNeI60Gcg36kTg4gyXhbjHszoMh2KM0BQwbkBs9i8uCYBLvA/viewform?embedded=true"
+            width="100%"
+            height="620"
+            frameborder="0"
+            marginheight="0"
+            marginwidth="0"
+          >Loading…</iframe>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-logo">
+      <img src="logo.png" alt="Moonwolf" />
+      <span>Moonwolf FC</span>
+    </div>
+    <span class="footer-tagline">One Team &nbsp;·&nbsp; One Pack &nbsp;·&nbsp; Run For The Win</span>
+    <span class="footer-tagline">&copy; 2026 Moonwolf Soccer</span>
+  </footer>
+
+</body>
+</html>
